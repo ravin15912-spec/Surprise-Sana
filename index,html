@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Dearest Moon 🌙</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow-x:hidden;color:#fff;font-family:Georgia,serif;background:radial-gradient(ellipse at top,#414078,#191b40 42%,#070916)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#ffdca0 1px,transparent 1px);background-size:67px 67px,113px 113px;opacity:.5;animation:stars 28s linear infinite}
+@keyframes stars{to{background-position:0 600px,40px 600px}}
+.moon{position:fixed;right:8%;top:7%;width:82px;height:82px;border-radius:50%;background:#fff0bd;box-shadow:0 0 25px #fff0bd,0 0 75px #f8d88a88}
+.wrap{position:relative;z-index:1;width:min(900px,100%);margin:auto;padding:90px 18px 55px;text-align:center}
+.kicker{font:11px Arial;letter-spacing:5px;color:#ffe3a1}
+h1{font-size:clamp(38px,8vw,72px);font-weight:normal;line-height:1.13;margin:20px 0;color:#fff2d5;text-shadow:0 0 25px #f8d58b66}
+h1 span{color:#ffe3a1}
+.intro{font:14px Arial;color:#d8d7ed;line-height:1.7}
+button{margin:30px 0;padding:15px 29px;border:1px solid #fff0bd88;border-radius:50px;background:linear-gradient(135deg,#ffe9b4,#f5a9d0,#c7b2ff);color:#21152b;font-weight:bold;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 35px #f6b6d655}
+.hidden{display:none}
+.garden{min-height:175px;margin:40px auto 22px;display:flex;align-items:end;justify-content:center;gap:15px}
+.flower{position:relative;width:65px;height:145px;transform-origin:bottom;animation:sway 4s ease-in-out infinite}
+.flower:nth-child(2){animation-delay:-1s}.flower:nth-child(3){animation-delay:-2s}.flower:nth-child(4){animation-delay:-.6s}.flower:nth-child(5){animation-delay:-1.7s}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+.stem{position:absolute;bottom:0;left:50%;width:3px;height:85px;background:linear-gradient(#9bd99d,#315d55)}
+.leaf{position:absolute;width:25px;height:12px;background:linear-gradient(135deg,#b8e8a7,#397d64);border-radius:100% 0 100% 0;bottom:40px;left:50%}
+.leaf.right{bottom:60px;transform:scaleX(-1);margin-left:-23px}
+.bloom{position:absolute;left:50%;top:8px;width:58px;height:58px;transform:translateX(-50%);filter:drop-shadow(0 0 12px #ffb2d9)}
+.petal{position:absolute;left:50%;top:50%;width:23px;height:34px;border-radius:60% 60% 45% 45%;transform-origin:50% 90%;background:linear-gradient(145deg,#fff0f7,#ff83b9,#b84b91)}
+.petal:nth-child(1){transform:translate(-50%,-90%) rotate(0deg)}.petal:nth-child(2){transform:translate(-50%,-90%) rotate(72deg)}.petal:nth-child(3){transform:translate(-50%,-90%) rotate(144deg)}.petal:nth-child(4){transform:translate(-50%,-90%) rotate(216deg)}.petal:nth-child(5){transform:translate(-50%,-90%) rotate(288deg)}
+.center{position:absolute;left:50%;top:50%;width:15px;height:15px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff8bf,#e9a83f)}
+.flower:nth-child(2) .petal{background:linear-gradient(145deg,#fff5ff,#c4a0ff,#7955c6)}
+.flower:nth-child(3) .petal{background:linear-gradient(145deg,#fff0f0,#ff657e,#a52f5d)}
+.flower:nth-child(4) .petal{background:linear-gradient(145deg,#fffce4,#ffda78,#bd8734)}
+.flower:nth-child(5) .petal{background:linear-gradient(145deg,#fff0f7,#ff9fc9,#b84b91)}
+.card-art{width:min(100%,760px);margin:22px auto;border:1px solid #ffe1a677;border-radius:24px;padding:9px;background:#ffffff12;box-shadow:0 22px 75px #0009}
+.card-art img{display:block;width:100%;height:auto;border-radius:17px}
+.wish{max-width:690px;margin:30px auto;padding:27px 24px;border:1px solid #ffffff28;border-radius:22px;background:#ffffff0c;font-size:clamp(17px,3vw,21px);line-height:1.85;color:#f6eafa}
+.wish strong{font-weight:normal;color:#ffe3a1}
+.petal-fall{position:fixed;top:-30px;z-index:3;pointer-events:none;color:#ffb2d1;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(45px,110vh,0) rotate(400deg);opacity:.1}}
+footer{margin-top:45px;color:#c0b8d4;font:10px Arial;letter-spacing:3px}
+@media(max-width:520px){.moon{width:58px;height:58px;top:25px}.wrap{padding-top:105px}.flower{height:125px}.bloom{transform:translateX(-50%) scale(.82)}}
+</style>
+</head>
+<body>
+<div class="moon"></div>
+<main class="wrap">
+<div class="kicker">A LITTLE SURPRISE, MADE WITH CARE</div>
+<h1>Happy Birthday<br><span>My Dearest Moon 🌙</span></h1>
+<p class="intro">A little moonlight, a garden of flowers, and a wish for you.</p>
+<button id="open" onclick="openSurprise()">OPEN YOUR SURPRISE ✨</button>
+<section id="surprise" class="hidden">
+<div class="garden">
+<div class="flower"><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div><i class="stem"></i><i class="leaf"></i><i class="leaf right"></i></div>
+<div class="flower"><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div><i class="stem"></i><i class="leaf"></i><i class="leaf right"></i></div>
+<div class="flower"><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div><i class="stem"></i><i class="leaf"></i><i class="leaf right"></i></div>
+<div class="flower"><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div><i class="stem"></i><i class="leaf"></i><i class="leaf right"></i></div>
+<div class="flower"><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div><i class="stem"></i><i class="leaf"></i><i class="leaf right"></i></div>
+</div>
+<div class="card-art"><img src="assets/moon-birthday-card.png" alt="Happy Birthday My Dearest Moon"></div>
+<div class="wish">Happy birthday, my dearest Moon. 🌙<br><br>May your days be filled with gentle happiness, peaceful moments, and countless reasons to smile. Keep shining in your own beautiful way.<br><br><strong>Wishing you a lovely year ahead. ❤️</strong></div>
+</section>
+<footer>MADE WITH ♥ UNDER THE MOONLIGHT</footer>
+</main>
+<script>
+function openSurprise(){
+ document.getElementById("surprise").classList.remove("hidden");
+ document.getElementById("open").style.display="none";
+ for(let i=0;i<18;i++){
+  const p=document.createElement("span");
+  p.className="petal-fall";p.textContent=["✿","❀","♥"][i%3];
+  p.style.left=(Math.random()*100)+"vw";
+  p.style.animationDuration=(7+Math.random()*8)+"s";
+  p.style.animationDelay=(Math.random()*-8)+"s";
+  p.style.fontSize=(12+Math.random()*17)+"px";
+  document.body.appendChild(p);
+ }
+ document.getElementById("surprise").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
